@@ -1,0 +1,29 @@
+name: Auto Sync PS4 Host
+
+on:
+  schedule:
+    # يعمل تلقائياً كل 12 ساعة
+    - cron: '0 */12 * * *'
+  workflow_dispatch: # يسمح لك بتشغيل التحديث يدوياً متى شئت
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Fork
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Sync with Upstream
+        run: |
+          BRANCH=$(git rev-parse --abbrev-ref HEAD)
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/GamerHack/gamerhack.github.io.git
+          git fetch upstream
+          git merge upstream/$BRANCH -X theirs --no-edit
+          git push origin $BRANCH
