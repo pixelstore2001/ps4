@@ -9,6 +9,10 @@ on:
       - 'apply_custom.py'
   workflow_dispatch:
 
+concurrency:
+  group: ps4-host-sync
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -32,10 +36,10 @@ jobs:
           # دمج تحديثات المستودع الأصلي
           git merge upstream/$BRANCH -X theirs --no-edit
 
-          # استعادة جميع ملفات HTML النظيفة من المستودع الأصلي قبل حقن التصميم
-          git ls-tree -r --name-only upstream/$BRANCH | grep -E '\.html$' | xargs -r git checkout upstream/$BRANCH --
+          # استعادة جميع ملفات HTML و Manifest النظيفة من المستودع الأصلي
+          git ls-tree -r -z --name-only upstream/$BRANCH | grep -z -iE '\.(html|htm|manifest|appcache)$' | xargs -0 -r git checkout upstream/$BRANCH --
 
-          # تطبيق تصميم Pixel Store على كل الصفحات
+          # تطبيق تصميم Pixel Store على كل الصفحات ومنها G2ALL
           python3 apply_custom.py
 
           git add -A
