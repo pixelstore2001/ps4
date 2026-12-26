@@ -4,6 +4,7 @@
 <title>PS4 [5.05] 7.00 - 14.02 FW PIXEL STORE Host</title>
 <link rel="stylesheet" href="style.css">
 
+<!-- PS_STYLE_START -->
 <style>
 /* === PIXEL STORE THEME (PS4 WebKit & Offline Ready) === */
 
@@ -174,13 +175,15 @@ button:focus, .btn:focus {
 }
 
 </style>
+<!-- PS_STYLE_END -->
 </head>
 <body>
+<!-- PS_HEADER_START -->
 <div class="ps-brand-header">
   <div class="ps-brand-title">PIXEL STORE</div>
   <div class="ps-brand-sub">PS4 EXPLOIT HOST &bull; GAMING &amp; MAINTENANCE</div>
 </div>
-
+<!-- PS_HEADER_END -->
 <script>
 var uaFull = navigator.userAgent;
 var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
@@ -244,7 +247,7 @@ if (!isPS4) {
 <h1 style="margin-top: 43px;">Special Thanks to:<a href="https://twitter.com/_AlAzif" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@_AlAzif</a>ChendoChap<a href="https://x.com/Kameleonre_" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Kameleonre_</a>SiSTR0 Abc ...</h1>
 <script>
 </script>
-
+<!-- PS_FOOTER_START -->
 <div class="ps-footer">
   <div class="ps-footer-title">PIXEL STORE</div>
   <div class="ps-contact-row">
@@ -284,7 +287,7 @@ if (!isPS4) {
   function applyFixes() {
     var logoReplaced = false;
 
-    // 1. استبدال أي عنصر img أو svg أو canvas يمثل شعار GoldHEN
+    // 1. استبدال أي img أو svg أو canvas (شعار GoldHEN)
     var media = document.querySelectorAll('img, svg, canvas');
     for (var m = 0; m < media.length; m++) {
       var item = media[m];
@@ -303,7 +306,7 @@ if (!isPS4) {
       }
     }
 
-    // 2. فحص العناصر التي تعرض شعار GoldHEN كخلفية CSS (background-image أو ::before/::after)
+    // 2. استبدال الشعار إذا كان خلفية CSS (background-image أو ::before / ::after)
     var allEls = document.querySelectorAll('div, a, button, span, section, center');
     for (var k = 0; k < allEls.length; k++) {
       var el = allEls[k];
@@ -311,12 +314,12 @@ if (!isPS4) {
         continue;
       }
       var cs = window.getComputedStyle ? window.getComputedStyle(el, null) : null;
-      var csBefore = window.getComputedStyle ? window.getComputedStyle(el, '::before') : null;
-      var csAfter = window.getComputedStyle ? window.getComputedStyle(el, '::after') : null;
+      var csB = window.getComputedStyle ? window.getComputedStyle(el, '::before') : null;
+      var csA = window.getComputedStyle ? window.getComputedStyle(el, '::after') : null;
 
       var bg = cs ? (cs.backgroundImage || '') : '';
-      var bgB = csBefore ? (csBefore.backgroundImage || '') : '';
-      var bgA = csAfter ? (csAfter.backgroundImage || '') : '';
+      var bgB = csB ? (csB.backgroundImage || '') : '';
+      var bgA = csA ? (csA.backgroundImage || '') : '';
 
       if (bg.indexOf('url(') !== -1 || bgB.indexOf('url(') !== -1 || bgA.indexOf('url(') !== -1) {
         el.className = (el.className ? el.className + ' ' : '') + 'ps-replaced-logo';
@@ -363,9 +366,9 @@ if (!isPS4) {
   if (window.addEventListener) {
     window.addEventListener('load', applyFixes, false);
   }
-  setTimeout(applyFixes, 350);
+  setTimeout(applyFixes, 400);
 })();
 </script>
-
+<!-- PS_FOOTER_END -->
 </body>
 </html>
