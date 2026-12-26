@@ -1,27 +1,17 @@
+import re
 from pathlib import Path
 
-html_path = Path("index.html")
 css_path = Path("custom.css")
+custom_css = css_path.read_text(encoding="utf-8") if css_path.exists() else ""
 
-html = html_path.read_text(encoding="utf-8")
-
-# 1. استبدال النصوص الأساسية
+# استبدال النصوص في الصفحة الرئيسية والصفحات الفرعية (مثل g2all)
 replacements = {
     "PS4 Exploit Host by GamerHack": "PIXEL STORE | PS4 HOST",
+    "Host by GamerHack": "Host by PIXEL STORE",
+    "by GamerHack": "by PIXEL STORE",
     "Select Your Firmware": "اختر إصدار جهازك - SELECT YOUR FIRMWARE",
 }
 
-for old_text, new_text in replacements.items():
-    html = html.replace(old_text, new_text)
-
-# 2. حقن ملف التصميم custom.css داخل <head>
-if css_path.exists():
-    custom_css = css_path.read_text(encoding="utf-8")
-    style_tag = f"\n<style>\n{custom_css}\n</style>\n</head>"
-    if "</head>" in html:
-        html = html.replace("</head>", style_tag, 1)
-
-# 3. شريط شعار Pixel Store العلوي
 brand_header = """
 <div class="ps-brand-header">
   <div class="ps-brand-title">PIXEL STORE</div>
@@ -29,14 +19,6 @@ brand_header = """
 </div>
 """
 
-# إدراج الهيدر مباشرة بعد وسم <body>
-body_pos = html.lower().find("<body")
-if body_pos != -1:
-    body_close = html.find(">", body_pos)
-    if body_close != -1:
-        html = html[:body_close + 1] + brand_header + html[body_close + 1:]
-
-# 4. بطاقة التواصل السفلية + سكربت خفيف (ES5 متوافق مع PS4) لإخفاء التبرعات والتوقيع الأصلي
 footer_and_cleanup = """
 <div class="ps-footer">
   <div class="ps-footer-title">PIXEL STORE</div>
@@ -63,7 +45,6 @@ footer_and_cleanup = """
       txt.indexOf('For Donations') !== -1 ||
       txt.indexOf('Designed by:') !== -1 ||
       txt.indexOf('@GamerHack93') !== -1 ||
-      txt.indexOf('special thanks to all the devs') !== -1 ||
       txt.indexOf('Donate with Bitcoin') !== -1
     ) {
       if (el.children.length <= 2) {
@@ -73,13 +54,65 @@ footer_and_cleanup = """
   }
 })();
 </script>
-</body>
 """
 
-if "</body>" in html:
-    html = html.replace("</body>", footer_and_cleanup, 1)
-else:
-    html += footer_and_cleanup
+style_block = f"\n<style>\n{custom_css}\n</style>\n"
 
-html_path.write_text(html, encoding="utf-8")
-print("Pixel Store theme applied successfully.")
+count = 0
+for html_path in Path(".").rglob("*.html"):
+    # تجاهل المجلدات المخفية مثل .git أو .github
+    if any(part.startswith(".") for part in html_path.parts):
+        continue
+
+    try:
+        html = html_path.read_text(encoding="utf-8", errors="ignore")
+    except Exception:
+        continue
+
+    # تجنب تكرار الحقن إذا كان مطبّقاً مسبقاً
+    if "ps-brand-header" in html:
+        continue
+
+    # 1. استبدال النصوص
+    for old_text, new_text in replacements.items():
+        html = html.replace(old_text, new_text)
+
+    # 2. حقن التصميم داخل <head>
+    if custom_css:
+        if re.search(r"</head>", html, flags=re.IGNORECASE):
+            html = re.sub(
+                r"</head>",
+                lambda _: style_block + "</head>",
+                html,
+                count=1,
+                flags=re.IGNORECASE,
+            )
+        else:
+            html = style_block + html
+
+    # 3. إدراج هيدر Pixel Store بعد وسم <body>
+    if re.search(r"<body[^>]*>", html, flags=re.IGNORECASE):
+        html = re.sub(
+            r"(<body[^>]*>)",
+            lambda m: m.group(1) + brand_header,
+            html,
+            count=1,
+            flags=re.IGNORECASE,
+        )
+
+    # 4. إدراج بطاقة التواصل قبل </body>
+    if re.search(r"</body>", html, flags=re.IGNORECASE):
+        html = re.sub(
+            r"</body>",
+            lambda _: footer_and_cleanup + "\n</body>",
+            html,
+            count=1,
+            flags=re.IGNORECASE,
+        )
+    else:
+        html += footer_and_cleanup
+
+    html_path.write_text(html, encoding="utf-8")
+    count += 1
+
+print(f"Pixel Store theme applied to {count} HTML files.")
