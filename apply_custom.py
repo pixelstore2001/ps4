@@ -22,9 +22,14 @@ brand_header = """<!-- PS_HEADER_START -->
 </div>
 <!-- PS_HEADER_END -->"""
 
-footer_and_cleanup = """<!-- PS_FOOTER_START -->
+center_logo_html = """<!-- PS_LOGO_START -->
+<div class="ps-logo-wrap">
+  <div class="ps-center-logo">PIXEL<span>STORE</span></div>
+</div>
+<!-- PS_LOGO_END -->"""
+
+footer_html = """<!-- PS_FOOTER_START -->
 <div class="ps-footer">
-  <div class="ps-footer-title">PIXEL STORE</div>
   <div class="ps-contact-row">
     <a class="ps-contact-badge" href="tel:07762900065">
       <span>PHONE:</span> 07762900065
@@ -34,133 +39,35 @@ footer_and_cleanup = """<!-- PS_FOOTER_START -->
     </a>
   </div>
 </div>
-
-<script>
-(function () {
-  function isCustom(el) {
-    while (el && el.nodeType === 1) {
-      var cls = (el.className && typeof el.className === 'string') ? el.className : '';
-      if (
-        cls.indexOf('ps-brand-header') !== -1 ||
-        cls.indexOf('ps-footer') !== -1 ||
-        cls.indexOf('ps-center-logo') !== -1
-      ) {
-        return true;
-      }
-      el = el.parentNode;
-    }
-    return false;
-  }
-
-  function createPixelLogo() {
-    var box = document.createElement('div');
-    box.className = 'ps-center-logo';
-    box.innerHTML = 'PIXEL<span>STORE</span>';
-    return box;
-  }
-
-  function applyFixes() {
-    var logoReplaced = !!document.querySelector('.ps-center-logo');
-
-    // 1. استبدال أي img أو svg أو canvas
-    var media = document.querySelectorAll('img, svg, canvas');
-    for (var m = 0; m < media.length; m++) {
-      var item = media[m];
-      if (isCustom(item) || item.getAttribute('data-ps-hidden')) {
-        continue;
-      }
-      item.style.display = 'none';
-      item.setAttribute('data-ps-hidden', '1');
-      if (!logoReplaced && item.parentNode) {
-        var logo = createPixelLogo();
-        if (item.onclick) {
-          logo.onclick = item.onclick;
-        }
-        item.parentNode.insertBefore(logo, item);
-        logoReplaced = true;
-      }
-    }
-
-    // 2. فحص جميع العناصر لإزالة أي خلفية صورة (url) بما فيها عناصر g2all
-    var allEls = document.querySelectorAll('body *');
-    for (var k = 0; k < allEls.length; k++) {
-      var el = allEls[k];
-      var tag = el.tagName ? el.tagName.toLowerCase() : '';
-      if (tag === 'script' || tag === 'style' || isCustom(el) || el.getAttribute('data-ps-logo-done')) {
-        continue;
-      }
-      var cs = window.getComputedStyle ? window.getComputedStyle(el, null) : null;
-      var csB = window.getComputedStyle ? window.getComputedStyle(el, '::before') : null;
-      var csA = window.getComputedStyle ? window.getComputedStyle(el, '::after') : null;
-
-      var bg = cs ? (cs.backgroundImage || '') : '';
-      var bgB = csB ? (csB.backgroundImage || '') : '';
-      var bgA = csA ? (csA.backgroundImage || '') : '';
-
-      if (bg.indexOf('url(') !== -1 || bgB.indexOf('url(') !== -1 || bgA.indexOf('url(') !== -1) {
-        el.className = (el.className ? el.className + ' ' : '') + 'ps-replaced-logo';
-        el.style.backgroundImage = 'none';
-        el.setAttribute('data-ps-logo-done', '1');
-        if (!logoReplaced) {
-          el.innerHTML = '';
-          el.appendChild(createPixelLogo());
-          logoReplaced = true;
-        }
-      }
-    }
-
-    // 3. في صفحة g2all إذا كان شعار GoldHEN ضمن خلفية body، نضيف شعار PIXEL STORE في المنتصف
-    if (!logoReplaced && window.location.href.toLowerCase().indexOf('g2all') !== -1) {
-      var wrap = document.createElement('div');
-      wrap.style.margin = '75px auto 30px auto';
-      wrap.style.textAlign = 'center';
-      wrap.appendChild(createPixelLogo());
-      var footer = document.querySelector('.ps-footer');
-      if (footer && footer.parentNode) {
-        footer.parentNode.insertBefore(wrap, footer);
-      } else {
-        document.body.appendChild(wrap);
-      }
-      logoReplaced = true;
-    }
-
-    // 4. إخفاء أسماء المطورين والتبرعات
-    var textEls = document.querySelectorAll('button, a, div, p, span, h1, h2, h3, h4, footer');
-    for (var i = 0; i < textEls.length; i++) {
-      var tel = textEls[i];
-      if (isCustom(tel)) {
-        continue;
-      }
-      var txt = (tel.textContent || '').replace(/^\s+|\s+$/g, '');
-      if (!txt || txt.length > 260) {
-        continue;
-      }
-      if (
-        txt.indexOf('Special Thanks') !== -1 ||
-        txt.indexOf('_AlAzif') !== -1 ||
-        txt.indexOf('ChendoChap') !== -1 ||
-        txt.indexOf('Kameleonre') !== -1 ||
-        txt.indexOf('SiSTR0') !== -1 ||
-        txt.indexOf('For Donations') !== -1 ||
-        txt.indexOf('Designed by:') !== -1 ||
-        txt.indexOf('@GamerHack93') !== -1 ||
-        txt.indexOf('Donate with Bitcoin') !== -1
-      ) {
-        if (tel.children.length <= 10) {
-          tel.style.display = 'none';
-        }
-      }
-    }
-  }
-
-  applyFixes();
-  if (window.addEventListener) {
-    window.addEventListener('load', applyFixes, false);
-  }
-  setTimeout(applyFixes, 400);
-})();
-</script>
 <!-- PS_FOOTER_END -->"""
+
+# كلمات العناصر المطلوب إخفاؤها من الـ HTML مباشرة (بدون JS)
+hide_keywords = (
+    "Special Thanks",
+    "_AlAzif",
+    "ChendoChap",
+    "Kameleonre",
+    "SiSTR0",
+    "For Donations",
+    "Designed by:",
+    "@GamerHack93",
+    "Donate with Bitcoin",
+)
+
+def hide_matching_blocks(html_text: str) -> str:
+    # إخفاء أسطر المطورين والتبرعات فقط في وسوم النصوص دون المساس بـ <script>
+    pattern = re.compile(
+        r"(<(?:p|div|h[1-6]|footer|button|center|span)\b[^>]*>)(.*?)(</(?:p|div|h[1-6]|footer|button|center|span)>)",
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    def repl(match):
+        open_tag, inner, close_tag = match.group(1), match.group(2), match.group(3)
+        if "ps-brand-header" in open_tag or "ps-footer" in open_tag:
+            return match.group(0)
+        if any(k in inner for k in hide_keywords) and len(inner) < 600:
+            return f'<!-- hidden by pixel store -->'
+        return match.group(0)
+    return pattern.sub(repl, html_text)
 
 html_count = 0
 for html_path in Path(".").rglob("*"):
@@ -174,19 +81,29 @@ for html_path in Path(".").rglob("*"):
     except Exception:
         continue
 
-    # إزالة أي حقن قديم قبل إعادة التطبيق
-    html = re.sub(r"<!-- PS_STYLE_START -->.*?<!-- PS_STYLE_END -->", "", html, flags=re.DOTALL)
-    html = re.sub(r"<!-- PS_HEADER_START -->.*?<!-- PS_HEADER_END -->", "", html, flags=re.DOTALL)
-    html = re.sub(r"<!-- PS_FOOTER_START -->.*?<!-- PS_FOOTER_END -->", "", html, flags=re.DOTALL)
+    # إزالة أي حقن قديم
+    for tag in ("PS_STYLE", "PS_HEADER", "PS_LOGO", "PS_FOOTER"):
+        html = re.sub(rf"<!-- {tag}_START -->.*?<!-- {tag}_END -->", "", html, flags=re.DOTALL)
 
     for old_text, new_text in replacements.items():
         html = html.replace(old_text, new_text)
 
+    # إخفاء أسماء المطورين والتبرعات بشكل ثابت (بدون تشغيل JS)
+    html = hide_matching_blocks(html)
+
+    # إخفاء صور شعار GoldHEN الثابتة إن وجدت
+    html = re.sub(r"<img\b[^>]*>", "", html, flags=re.IGNORECASE)
+
+    # إدراج الهيدر بعد <body>
     if re.search(r"<body[^>]*>", html, flags=re.IGNORECASE):
         html = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + brand_header, html, count=1, flags=re.IGNORECASE)
 
-    # حقن التصميم والبطاقة في نهاية الصفحة قبل </body> لضمان تغلبها على أي تنسيق داخلي في g2all
-    end_injection = (style_block if custom_css else "") + footer_and_cleanup
+    # إضافة شعار PIXEL STORE في صفحة g2all وصفحات الانتظار بدون JS
+    is_g2all = "g2all" in str(html_path).lower()
+    logo_part = center_logo_html if is_g2all else ""
+
+    # حقن CSS والبطاقة السفلية قبل </body> بدون أي كود <script>
+    end_injection = (style_block if custom_css else "") + logo_part + "\n" + footer_html
     if re.search(r"</body>", html, flags=re.IGNORECASE):
         html = re.sub(r"</body>", lambda _: end_injection + "\n</body>", html, count=1, flags=re.IGNORECASE)
     else:
@@ -195,7 +112,7 @@ for html_path in Path(".").rglob("*"):
     html_path.write_text(html, encoding="utf-8")
     html_count += 1
 
-# تحديث ملفات الكاش الأوفلاين لإجبار الـ PS4 على سحب النسخة الجديدة
+# تحديث ملفات الكاش الأوفلاين لإجبار متصفح الـ PS4 على سحب النسخة النظيفة
 stamp = f"# PixelStoreUpdate: {int(time.time())}"
 manifest_count = 0
 for m_path in Path(".").rglob("*"):
@@ -211,4 +128,4 @@ for m_path in Path(".").rglob("*"):
     except Exception:
         continue
 
-print(f"Updated {html_count} HTML files and {manifest_count} manifest files.")
+print(f"Updated {html_count} HTML files (0 JS injected) and {manifest_count} manifest files.")
