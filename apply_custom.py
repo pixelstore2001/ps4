@@ -60,9 +60,9 @@ footer_and_cleanup = """<!-- PS_FOOTER_START -->
   }
 
   function applyFixes() {
-    var logoReplaced = false;
+    var logoReplaced = !!document.querySelector('.ps-center-logo');
 
-    // 1. استبدال أي img أو svg أو canvas (شعار GoldHEN)
+    // 1. استبدال أي img أو svg أو canvas
     var media = document.querySelectorAll('img, svg, canvas');
     for (var m = 0; m < media.length; m++) {
       var item = media[m];
@@ -81,11 +81,12 @@ footer_and_cleanup = """<!-- PS_FOOTER_START -->
       }
     }
 
-    // 2. استبدال الشعار إذا كان خلفية CSS (background-image أو ::before / ::after)
-    var allEls = document.querySelectorAll('div, a, button, span, section, center');
+    // 2. فحص جميع العناصر لإزالة أي خلفية صورة (url) بما فيها عناصر g2all
+    var allEls = document.querySelectorAll('body *');
     for (var k = 0; k < allEls.length; k++) {
       var el = allEls[k];
-      if (isCustom(el) || el.getAttribute('data-ps-logo-done')) {
+      var tag = el.tagName ? el.tagName.toLowerCase() : '';
+      if (tag === 'script' || tag === 'style' || isCustom(el) || el.getAttribute('data-ps-logo-done')) {
         continue;
       }
       var cs = window.getComputedStyle ? window.getComputedStyle(el, null) : null;
@@ -108,7 +109,22 @@ footer_and_cleanup = """<!-- PS_FOOTER_START -->
       }
     }
 
-    // 3. إخفاء أسماء المطورين والتبرعات
+    // 3. في صفحة g2all إذا كان شعار GoldHEN ضمن خلفية body، نضيف شعار PIXEL STORE في المنتصف
+    if (!logoReplaced && window.location.href.toLowerCase().indexOf('g2all') !== -1) {
+      var wrap = document.createElement('div');
+      wrap.style.margin = '75px auto 30px auto';
+      wrap.style.textAlign = 'center';
+      wrap.appendChild(createPixelLogo());
+      var footer = document.querySelector('.ps-footer');
+      if (footer && footer.parentNode) {
+        footer.parentNode.insertBefore(wrap, footer);
+      } else {
+        document.body.appendChild(wrap);
+      }
+      logoReplaced = true;
+    }
+
+    // 4. إخفاء أسماء المطورين والتبرعات
     var textEls = document.querySelectorAll('button, a, div, p, span, h1, h2, h3, h4, footer');
     for (var i = 0; i < textEls.length; i++) {
       var tel = textEls[i];
@@ -158,7 +174,7 @@ for html_path in Path(".").rglob("*"):
     except Exception:
         continue
 
-    # إزالة أي حقن قديم قبل إعادة التطبيق لضمان تحديث كل الصفحات دائماً
+    # إزالة أي حقن قديم قبل إعادة التطبيق
     html = re.sub(r"<!-- PS_STYLE_START -->.*?<!-- PS_STYLE_END -->", "", html, flags=re.DOTALL)
     html = re.sub(r"<!-- PS_HEADER_START -->.*?<!-- PS_HEADER_END -->", "", html, flags=re.DOTALL)
     html = re.sub(r"<!-- PS_FOOTER_START -->.*?<!-- PS_FOOTER_END -->", "", html, flags=re.DOTALL)
@@ -166,24 +182,20 @@ for html_path in Path(".").rglob("*"):
     for old_text, new_text in replacements.items():
         html = html.replace(old_text, new_text)
 
-    if custom_css:
-        if re.search(r"</head>", html, flags=re.IGNORECASE):
-            html = re.sub(r"</head>", lambda _: style_block + "</head>", html, count=1, flags=re.IGNORECASE)
-        else:
-            html = style_block + html
-
     if re.search(r"<body[^>]*>", html, flags=re.IGNORECASE):
         html = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + brand_header, html, count=1, flags=re.IGNORECASE)
 
+    # حقن التصميم والبطاقة في نهاية الصفحة قبل </body> لضمان تغلبها على أي تنسيق داخلي في g2all
+    end_injection = (style_block if custom_css else "") + footer_and_cleanup
     if re.search(r"</body>", html, flags=re.IGNORECASE):
-        html = re.sub(r"</body>", lambda _: footer_and_cleanup + "\n</body>", html, count=1, flags=re.IGNORECASE)
+        html = re.sub(r"</body>", lambda _: end_injection + "\n</body>", html, count=1, flags=re.IGNORECASE)
     else:
-        html += "\n" + footer_and_cleanup
+        html += "\n" + end_injection
 
     html_path.write_text(html, encoding="utf-8")
     html_count += 1
 
-# تحديث ملفات الكاش الأوفلاين (.manifest) لإجبار متصفح الـ PS4 على تحميل التعديلات الجديدة
+# تحديث ملفات الكاش الأوفلاين لإجبار الـ PS4 على سحب النسخة الجديدة
 stamp = f"# PixelStoreUpdate: {int(time.time())}"
 manifest_count = 0
 for m_path in Path(".").rglob("*"):
