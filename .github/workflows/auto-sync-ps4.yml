@@ -2,10 +2,8 @@ name: Auto Sync & Customize PS4 Host
 
 on:
   schedule:
-    # يعمل تلقائياً كل 12 ساعة
     - cron: '0 */12 * * *'
   push:
-    # يعيد تطبيق تصميمك فوراً عند تعديل أي من هذين الملفين
     paths:
       - 'custom.css'
       - 'apply_custom.py'
@@ -31,18 +29,17 @@ jobs:
           git remote add upstream https://github.com/GamerHack/gamerhack.github.io.git || true
           git fetch upstream
 
-          # دمج تحديثات المستودع الأصلي بدون تعارضات
+          # دمج تحديثات المستودع الأصلي
           git merge upstream/$BRANCH -X theirs --no-edit
 
-          # استعادة index.html الأصلي النظيف لمنع تكرار حقن الكود
-          git checkout upstream/$BRANCH -- index.html
+          # استعادة جميع ملفات HTML النظيفة من المستودع الأصلي قبل حقن التصميم
+          git ls-tree -r --name-only upstream/$BRANCH | grep -E '\.html$' | xargs -r git checkout upstream/$BRANCH --
 
-          # تطبيق تعديلاتك وتصميمك
+          # تطبيق تصميم Pixel Store على كل الصفحات
           python3 apply_custom.py
 
-          # حفظ ورفع التغييرات إن وجدت
           git add -A
           if ! git diff --staged --quiet; then
-            git commit -m "Sync upstream & apply custom design"
+            git commit -m "Sync upstream & apply Pixel Store theme to all pages"
           fi
           git push origin $BRANCH
