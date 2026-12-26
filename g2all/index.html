@@ -3,6 +3,77 @@
 <head>
 <title>PS4 [5.05] 7.00 - 14.02 FW PIXEL STORE Host</title>
 <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- PS_HEADER_START -->
+<div class="ps-brand-header">
+  <div class="ps-brand-title">PIXEL STORE</div>
+  <div class="ps-brand-sub">PS4 EXPLOIT HOST &bull; GAMING &amp; MAINTENANCE</div>
+</div>
+<!-- PS_HEADER_END -->
+<script>
+var uaFull = navigator.userAgent;
+var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
+var isPS4 = match !== null;
+var fwVersion = isPS4 ? match[1] : "Unknown";
+var fwNum = parseFloat(fwVersion);
+
+function onScriptError() {
+    msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
+}
+
+if (!isPS4) {
+    document.addEventListener("DOMContentLoaded", () => {
+        msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
+    });
+} else {
+    if (window.applicationCache.status == '0') {
+        if (fwNum == 5.05 || fwNum == 5.07) {
+            window.location.replace("cache505.html");
+        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+            window.location.replace("cache700.html");
+        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
+            window.location.replace("cachewobkot.html");
+        } else {
+            document.addEventListener("DOMContentLoaded", () => {
+                msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
+            });
+        }
+    } else {
+        if (fwNum == 5.05 || fwNum == 5.07) {
+            var script = document.createElement('script');
+            script.src = "505/exploit.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
+        else if (fwNum >= 7.00 && fwNum <= 8.52) {
+            var script = document.createElement('script');
+            script.type = 'module';
+            script.src = "700/alert.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
+        else if (fwNum >= 9.00 && fwNum <= 14.02) {
+            var script = document.createElement('script');
+            script.src = "wobkot/main.js";
+            script.onerror = onScriptError;
+            script.onload = function () {
+                setTimeout(function () {
+                    main();
+                }, 100);
+            };
+            document.head.appendChild(script);
+        }
+    }
+}
+</script>
+<h1>PS4 [5.05] 7.00 - 14.02 FW PIXEL STORE Host</h1>
+<hr>
+<br>
+<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Loading GoldHEN v2.4b19.3... Please Wait</h1>
+<h1 style="margin-top: 43px;">Special Thanks to:<a href="https://twitter.com/_AlAzif" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@_AlAzif</a>ChendoChap<a href="https://x.com/Kameleonre_" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Kameleonre_</a>SiSTR0 Abc ...</h1>
+<script>
+</script>
 
 <!-- PS_STYLE_START -->
 <style>
@@ -176,77 +247,6 @@ button:focus, .btn:focus {
 
 </style>
 <!-- PS_STYLE_END -->
-</head>
-<body>
-<!-- PS_HEADER_START -->
-<div class="ps-brand-header">
-  <div class="ps-brand-title">PIXEL STORE</div>
-  <div class="ps-brand-sub">PS4 EXPLOIT HOST &bull; GAMING &amp; MAINTENANCE</div>
-</div>
-<!-- PS_HEADER_END -->
-<script>
-var uaFull = navigator.userAgent;
-var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
-var isPS4 = match !== null;
-var fwVersion = isPS4 ? match[1] : "Unknown";
-var fwNum = parseFloat(fwVersion);
-
-function onScriptError() {
-    msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
-}
-
-if (!isPS4) {
-    document.addEventListener("DOMContentLoaded", () => {
-        msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
-    });
-} else {
-    if (window.applicationCache.status == '0') {
-        if (fwNum == 5.05 || fwNum == 5.07) {
-            window.location.replace("cache505.html");
-        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
-            window.location.replace("cache700.html");
-        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
-            window.location.replace("cachewobkot.html");
-        } else {
-            document.addEventListener("DOMContentLoaded", () => {
-                msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
-            });
-        }
-    } else {
-        if (fwNum == 5.05 || fwNum == 5.07) {
-            var script = document.createElement('script');
-            script.src = "505/exploit.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 7.00 && fwNum <= 8.52) {
-            var script = document.createElement('script');
-            script.type = 'module';
-            script.src = "700/alert.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 9.00 && fwNum <= 14.02) {
-            var script = document.createElement('script');
-            script.src = "wobkot/main.js";
-            script.onerror = onScriptError;
-            script.onload = function () {
-                setTimeout(function () {
-                    main();
-                }, 100);
-            };
-            document.head.appendChild(script);
-        }
-    }
-}
-</script>
-<h1>PS4 [5.05] 7.00 - 14.02 FW PIXEL STORE Host</h1>
-<hr>
-<br>
-<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Loading GoldHEN v2.4b19.3... Please Wait</h1>
-<h1 style="margin-top: 43px;">Special Thanks to:<a href="https://twitter.com/_AlAzif" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@_AlAzif</a>ChendoChap<a href="https://x.com/Kameleonre_" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Kameleonre_</a>SiSTR0 Abc ...</h1>
-<script>
-</script>
 <!-- PS_FOOTER_START -->
 <div class="ps-footer">
   <div class="ps-footer-title">PIXEL STORE</div>
@@ -285,9 +285,9 @@ if (!isPS4) {
   }
 
   function applyFixes() {
-    var logoReplaced = false;
+    var logoReplaced = !!document.querySelector('.ps-center-logo');
 
-    // 1. استبدال أي img أو svg أو canvas (شعار GoldHEN)
+    // 1. استبدال أي img أو svg أو canvas
     var media = document.querySelectorAll('img, svg, canvas');
     for (var m = 0; m < media.length; m++) {
       var item = media[m];
@@ -306,11 +306,12 @@ if (!isPS4) {
       }
     }
 
-    // 2. استبدال الشعار إذا كان خلفية CSS (background-image أو ::before / ::after)
-    var allEls = document.querySelectorAll('div, a, button, span, section, center');
+    // 2. فحص جميع العناصر لإزالة أي خلفية صورة (url) بما فيها عناصر g2all
+    var allEls = document.querySelectorAll('body *');
     for (var k = 0; k < allEls.length; k++) {
       var el = allEls[k];
-      if (isCustom(el) || el.getAttribute('data-ps-logo-done')) {
+      var tag = el.tagName ? el.tagName.toLowerCase() : '';
+      if (tag === 'script' || tag === 'style' || isCustom(el) || el.getAttribute('data-ps-logo-done')) {
         continue;
       }
       var cs = window.getComputedStyle ? window.getComputedStyle(el, null) : null;
@@ -333,7 +334,22 @@ if (!isPS4) {
       }
     }
 
-    // 3. إخفاء أسماء المطورين والتبرعات
+    // 3. في صفحة g2all إذا كان شعار GoldHEN ضمن خلفية body، نضيف شعار PIXEL STORE في المنتصف
+    if (!logoReplaced && window.location.href.toLowerCase().indexOf('g2all') !== -1) {
+      var wrap = document.createElement('div');
+      wrap.style.margin = '75px auto 30px auto';
+      wrap.style.textAlign = 'center';
+      wrap.appendChild(createPixelLogo());
+      var footer = document.querySelector('.ps-footer');
+      if (footer && footer.parentNode) {
+        footer.parentNode.insertBefore(wrap, footer);
+      } else {
+        document.body.appendChild(wrap);
+      }
+      logoReplaced = true;
+    }
+
+    // 4. إخفاء أسماء المطورين والتبرعات
     var textEls = document.querySelectorAll('button, a, div, p, span, h1, h2, h3, h4, footer');
     for (var i = 0; i < textEls.length; i++) {
       var tel = textEls[i];

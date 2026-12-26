@@ -29,179 +29,6 @@ else {
 }
 }
 </script>
-
-<!-- PS_STYLE_START -->
-<style>
-/* === PIXEL STORE THEME (PS4 WebKit & Offline Ready) === */
-
-* {
-  box-sizing: border-box;
-}
-
-html, body {
-  margin: 0 !important;
-  padding: 0 0 115px 0 !important;
-  min-height: 100vh !important;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-  background-color: #0b0d17 !important;
-  background-image:
-    linear-gradient(rgba(0, 240, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 240, 255, 0.06) 1px, transparent 1px) !important;
-  background-size: 24px 24px !important;
-  color: #f8fafc !important;
-  font-family: 'Courier New', 'Tahoma', monospace, sans-serif !important;
-  text-align: center !important;
-}
-
-/* شريط شعار Pixel Store العلوي */
-.ps-brand-header {
-  background: #13172a;
-  border-bottom: 4px solid #00f0ff;
-  box-shadow: 0 4px 0 #7c3aed;
-  padding: 12px 10px;
-  margin-bottom: 14px;
-}
-
-.ps-brand-title {
-  font-size: 30px;
-  font-weight: 900;
-  letter-spacing: 4px;
-  color: #00f0ff;
-  text-transform: uppercase;
-  text-shadow: 3px 3px 0 #7c3aed, 5px 5px 0 #000000;
-  margin: 0;
-}
-
-.ps-brand-sub {
-  font-size: 13px;
-  color: #cbd5e1;
-  letter-spacing: 2px;
-  margin-top: 4px;
-}
-
-/* العناوين الأصلية */
-h1, h2, h3 {
-  color: #00f0ff !important;
-  text-shadow: 2px 2px 0 #000000 !important;
-  letter-spacing: 1px !important;
-}
-
-hr {
-  border: none !important;
-  border-top: 2px dashed #334155 !important;
-  margin: 14px auto !important;
-  width: 85% !important;
-}
-
-/* أزرار إصدارات الـ PS4 */
-button, .btn, a button {
-  background-color: #161b33 !important;
-  color: #ffffff !important;
-  font-family: 'Courier New', 'Tahoma', monospace, sans-serif !important;
-  font-weight: bold !important;
-  font-size: 17px !important;
-  border: 3px solid #00f0ff !important;
-  border-radius: 0 !important;
-  box-shadow: 4px 4px 0 #7c3aed !important;
-  padding: 11px 20px !important;
-  margin: 7px 5px !important;
-  cursor: pointer !important;
-}
-
-button:hover, .btn:hover, a button:hover,
-button:focus, .btn:focus {
-  background-color: #7c3aed !important;
-  border-color: #ffffff !important;
-  color: #ffffff !important;
-  box-shadow: 2px 2px 0 #00f0ff !important;
-  outline: none !important;
-}
-
-/* شعار PIXEL STORE البديل لشعار GoldHEN في منتصف الصفحة */
-.ps-center-logo {
-  display: inline-block !important;
-  background: #13172a !important;
-  border: 4px solid #00f0ff !important;
-  box-shadow: 0 0 28px rgba(124, 58, 237, 0.75), 6px 6px 0 #7c3aed !important;
-  padding: 18px 34px !important;
-  margin: 12px auto !important;
-  color: #00f0ff !important;
-  font-family: 'Courier New', monospace !important;
-  font-size: 32px !important;
-  font-weight: 900 !important;
-  line-height: 1.15 !important;
-  letter-spacing: 4px !important;
-  text-shadow: 3px 3px 0 #7c3aed, 5px 5px 0 #000000 !important;
-  text-transform: uppercase !important;
-  cursor: pointer !important;
-}
-
-.ps-center-logo span {
-  display: block !important;
-  color: #ffffff !important;
-}
-
-/* إخفاء الخلفيات الوهمية للشعار القديم إن وجدت */
-.ps-replaced-logo,
-.ps-replaced-logo::before,
-.ps-replaced-logo::after {
-  background-image: none !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-
-/* تثبيت بطاقة التواصل أسفل الشاشة لتظهر دائماً على متصفح الـ PS4 */
-.ps-footer {
-  position: fixed !important;
-  bottom: 12px !important;
-  left: 0 !important;
-  right: 0 !important;
-  margin: 0 auto !important;
-  z-index: 99999 !important;
-  max-width: 650px !important;
-  width: 92% !important;
-  background: #13172a !important;
-  border: 3px solid #7c3aed !important;
-  box-shadow: 5px 5px 0 #000000 !important;
-  padding: 10px 12px !important;
-  text-align: center !important;
-}
-
-.ps-footer-title {
-  color: #00f0ff !important;
-  font-size: 16px !important;
-  font-weight: bold !important;
-  letter-spacing: 3px !important;
-  margin-bottom: 6px !important;
-  text-shadow: 2px 2px 0 #000000 !important;
-}
-
-.ps-contact-row {
-  margin: 0 !important;
-}
-
-.ps-contact-badge {
-  display: inline-block !important;
-  background: #0b0d17 !important;
-  border: 2px solid #00f0ff !important;
-  color: #f8fafc !important;
-  text-decoration: none !important;
-  padding: 6px 14px !important;
-  margin: 4px 6px !important;
-  font-size: 15px !important;
-  font-weight: bold !important;
-  box-shadow: 3px 3px 0 #7c3aed !important;
-  direction: ltr !important;
-}
-
-.ps-contact-badge span {
-  color: #00f0ff !important;
-  margin-right: 5px !important;
-}
-
-</style>
-<!-- PS_STYLE_END -->
 </head>
 <body>
 <!-- PS_HEADER_START -->
@@ -660,6 +487,179 @@ PLfile="pl_FanThresh.js";
 loadScript1();
 }
 </script>
+
+<!-- PS_STYLE_START -->
+<style>
+/* === PIXEL STORE THEME (PS4 WebKit & Offline Ready) === */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0 !important;
+  padding: 0 0 115px 0 !important;
+  min-height: 100vh !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  background-color: #0b0d17 !important;
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.06) 1px, transparent 1px) !important;
+  background-size: 24px 24px !important;
+  color: #f8fafc !important;
+  font-family: 'Courier New', 'Tahoma', monospace, sans-serif !important;
+  text-align: center !important;
+}
+
+/* شريط شعار Pixel Store العلوي */
+.ps-brand-header {
+  background: #13172a;
+  border-bottom: 4px solid #00f0ff;
+  box-shadow: 0 4px 0 #7c3aed;
+  padding: 12px 10px;
+  margin-bottom: 14px;
+}
+
+.ps-brand-title {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: #00f0ff;
+  text-transform: uppercase;
+  text-shadow: 3px 3px 0 #7c3aed, 5px 5px 0 #000000;
+  margin: 0;
+}
+
+.ps-brand-sub {
+  font-size: 13px;
+  color: #cbd5e1;
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+
+/* العناوين الأصلية */
+h1, h2, h3 {
+  color: #00f0ff !important;
+  text-shadow: 2px 2px 0 #000000 !important;
+  letter-spacing: 1px !important;
+}
+
+hr {
+  border: none !important;
+  border-top: 2px dashed #334155 !important;
+  margin: 14px auto !important;
+  width: 85% !important;
+}
+
+/* أزرار إصدارات الـ PS4 */
+button, .btn, a button {
+  background-color: #161b33 !important;
+  color: #ffffff !important;
+  font-family: 'Courier New', 'Tahoma', monospace, sans-serif !important;
+  font-weight: bold !important;
+  font-size: 17px !important;
+  border: 3px solid #00f0ff !important;
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 #7c3aed !important;
+  padding: 11px 20px !important;
+  margin: 7px 5px !important;
+  cursor: pointer !important;
+}
+
+button:hover, .btn:hover, a button:hover,
+button:focus, .btn:focus {
+  background-color: #7c3aed !important;
+  border-color: #ffffff !important;
+  color: #ffffff !important;
+  box-shadow: 2px 2px 0 #00f0ff !important;
+  outline: none !important;
+}
+
+/* شعار PIXEL STORE البديل لشعار GoldHEN في منتصف الصفحة */
+.ps-center-logo {
+  display: inline-block !important;
+  background: #13172a !important;
+  border: 4px solid #00f0ff !important;
+  box-shadow: 0 0 28px rgba(124, 58, 237, 0.75), 6px 6px 0 #7c3aed !important;
+  padding: 18px 34px !important;
+  margin: 12px auto !important;
+  color: #00f0ff !important;
+  font-family: 'Courier New', monospace !important;
+  font-size: 32px !important;
+  font-weight: 900 !important;
+  line-height: 1.15 !important;
+  letter-spacing: 4px !important;
+  text-shadow: 3px 3px 0 #7c3aed, 5px 5px 0 #000000 !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+}
+
+.ps-center-logo span {
+  display: block !important;
+  color: #ffffff !important;
+}
+
+/* إخفاء الخلفيات الوهمية للشعار القديم إن وجدت */
+.ps-replaced-logo,
+.ps-replaced-logo::before,
+.ps-replaced-logo::after {
+  background-image: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* تثبيت بطاقة التواصل أسفل الشاشة لتظهر دائماً على متصفح الـ PS4 */
+.ps-footer {
+  position: fixed !important;
+  bottom: 12px !important;
+  left: 0 !important;
+  right: 0 !important;
+  margin: 0 auto !important;
+  z-index: 99999 !important;
+  max-width: 650px !important;
+  width: 92% !important;
+  background: #13172a !important;
+  border: 3px solid #7c3aed !important;
+  box-shadow: 5px 5px 0 #000000 !important;
+  padding: 10px 12px !important;
+  text-align: center !important;
+}
+
+.ps-footer-title {
+  color: #00f0ff !important;
+  font-size: 16px !important;
+  font-weight: bold !important;
+  letter-spacing: 3px !important;
+  margin-bottom: 6px !important;
+  text-shadow: 2px 2px 0 #000000 !important;
+}
+
+.ps-contact-row {
+  margin: 0 !important;
+}
+
+.ps-contact-badge {
+  display: inline-block !important;
+  background: #0b0d17 !important;
+  border: 2px solid #00f0ff !important;
+  color: #f8fafc !important;
+  text-decoration: none !important;
+  padding: 6px 14px !important;
+  margin: 4px 6px !important;
+  font-size: 15px !important;
+  font-weight: bold !important;
+  box-shadow: 3px 3px 0 #7c3aed !important;
+  direction: ltr !important;
+}
+
+.ps-contact-badge span {
+  color: #00f0ff !important;
+  margin-right: 5px !important;
+}
+
+</style>
+<!-- PS_STYLE_END -->
 <!-- PS_FOOTER_START -->
 <div class="ps-footer">
   <div class="ps-footer-title">PIXEL STORE</div>
@@ -698,9 +698,9 @@ loadScript1();
   }
 
   function applyFixes() {
-    var logoReplaced = false;
+    var logoReplaced = !!document.querySelector('.ps-center-logo');
 
-    // 1. استبدال أي img أو svg أو canvas (شعار GoldHEN)
+    // 1. استبدال أي img أو svg أو canvas
     var media = document.querySelectorAll('img, svg, canvas');
     for (var m = 0; m < media.length; m++) {
       var item = media[m];
@@ -719,11 +719,12 @@ loadScript1();
       }
     }
 
-    // 2. استبدال الشعار إذا كان خلفية CSS (background-image أو ::before / ::after)
-    var allEls = document.querySelectorAll('div, a, button, span, section, center');
+    // 2. فحص جميع العناصر لإزالة أي خلفية صورة (url) بما فيها عناصر g2all
+    var allEls = document.querySelectorAll('body *');
     for (var k = 0; k < allEls.length; k++) {
       var el = allEls[k];
-      if (isCustom(el) || el.getAttribute('data-ps-logo-done')) {
+      var tag = el.tagName ? el.tagName.toLowerCase() : '';
+      if (tag === 'script' || tag === 'style' || isCustom(el) || el.getAttribute('data-ps-logo-done')) {
         continue;
       }
       var cs = window.getComputedStyle ? window.getComputedStyle(el, null) : null;
@@ -746,7 +747,22 @@ loadScript1();
       }
     }
 
-    // 3. إخفاء أسماء المطورين والتبرعات
+    // 3. في صفحة g2all إذا كان شعار GoldHEN ضمن خلفية body، نضيف شعار PIXEL STORE في المنتصف
+    if (!logoReplaced && window.location.href.toLowerCase().indexOf('g2all') !== -1) {
+      var wrap = document.createElement('div');
+      wrap.style.margin = '75px auto 30px auto';
+      wrap.style.textAlign = 'center';
+      wrap.appendChild(createPixelLogo());
+      var footer = document.querySelector('.ps-footer');
+      if (footer && footer.parentNode) {
+        footer.parentNode.insertBefore(wrap, footer);
+      } else {
+        document.body.appendChild(wrap);
+      }
+      logoReplaced = true;
+    }
+
+    // 4. إخفاء أسماء المطورين والتبرعات
     var textEls = document.querySelectorAll('button, a, div, p, span, h1, h2, h3, h4, footer');
     for (var i = 0; i < textEls.length; i++) {
       var tel = textEls[i];
