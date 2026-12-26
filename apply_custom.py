@@ -1,4 +1,5 @@
 import re
+import time
 from pathlib import Path
 
 css_path = Path("custom.css")
@@ -12,14 +13,16 @@ replacements = {
     "Select Your Firmware": "اختر إصدار جهازك - SELECT YOUR FIRMWARE",
 }
 
-brand_header = """
+style_block = f"\n<!-- PS_STYLE_START -->\n<style>\n{custom_css}\n</style>\n<!-- PS_STYLE_END -->\n"
+
+brand_header = """<!-- PS_HEADER_START -->
 <div class="ps-brand-header">
   <div class="ps-brand-title">PIXEL STORE</div>
   <div class="ps-brand-sub">PS4 EXPLOIT HOST &bull; GAMING &amp; MAINTENANCE</div>
 </div>
-"""
+<!-- PS_HEADER_END -->"""
 
-footer_and_cleanup = """
+footer_and_cleanup = """<!-- PS_FOOTER_START -->
 <div class="ps-footer">
   <div class="ps-footer-title">PIXEL STORE</div>
   <div class="ps-contact-row">
@@ -59,7 +62,7 @@ footer_and_cleanup = """
   function applyFixes() {
     var logoReplaced = false;
 
-    // 1. استبدال أي عنصر img أو svg أو canvas يمثل شعار GoldHEN
+    // 1. استبدال أي img أو svg أو canvas (شعار GoldHEN)
     var media = document.querySelectorAll('img, svg, canvas');
     for (var m = 0; m < media.length; m++) {
       var item = media[m];
@@ -78,7 +81,7 @@ footer_and_cleanup = """
       }
     }
 
-    // 2. فحص العناصر التي تعرض شعار GoldHEN كخلفية CSS (background-image أو ::before/::after)
+    // 2. استبدال الشعار إذا كان خلفية CSS (background-image أو ::before / ::after)
     var allEls = document.querySelectorAll('div, a, button, span, section, center');
     for (var k = 0; k < allEls.length; k++) {
       var el = allEls[k];
@@ -86,12 +89,12 @@ footer_and_cleanup = """
         continue;
       }
       var cs = window.getComputedStyle ? window.getComputedStyle(el, null) : null;
-      var csBefore = window.getComputedStyle ? window.getComputedStyle(el, '::before') : null;
-      var csAfter = window.getComputedStyle ? window.getComputedStyle(el, '::after') : null;
+      var csB = window.getComputedStyle ? window.getComputedStyle(el, '::before') : null;
+      var csA = window.getComputedStyle ? window.getComputedStyle(el, '::after') : null;
 
       var bg = cs ? (cs.backgroundImage || '') : '';
-      var bgB = csBefore ? (csBefore.backgroundImage || '') : '';
-      var bgA = csAfter ? (csAfter.backgroundImage || '') : '';
+      var bgB = csB ? (csB.backgroundImage || '') : '';
+      var bgA = csA ? (csA.backgroundImage || '') : '';
 
       if (bg.indexOf('url(') !== -1 || bgB.indexOf('url(') !== -1 || bgA.indexOf('url(') !== -1) {
         el.className = (el.className ? el.className + ' ' : '') + 'ps-replaced-logo';
@@ -138,15 +141,15 @@ footer_and_cleanup = """
   if (window.addEventListener) {
     window.addEventListener('load', applyFixes, false);
   }
-  setTimeout(applyFixes, 350);
+  setTimeout(applyFixes, 400);
 })();
 </script>
-"""
+<!-- PS_FOOTER_END -->"""
 
-style_block = f"\n<style>\n{custom_css}\n</style>\n"
-
-count = 0
-for html_path in Path(".").rglob("*.html"):
+html_count = 0
+for html_path in Path(".").rglob("*"):
+    if not html_path.is_file() or html_path.suffix.lower() not in (".html", ".htm"):
+        continue
     if any(part.startswith(".") for part in html_path.parts):
         continue
 
@@ -155,45 +158,45 @@ for html_path in Path(".").rglob("*.html"):
     except Exception:
         continue
 
-    if "ps-brand-header" in html:
-        continue
+    # إزالة أي حقن قديم قبل إعادة التطبيق لضمان تحديث كل الصفحات دائماً
+    html = re.sub(r"<!-- PS_STYLE_START -->.*?<!-- PS_STYLE_END -->", "", html, flags=re.DOTALL)
+    html = re.sub(r"<!-- PS_HEADER_START -->.*?<!-- PS_HEADER_END -->", "", html, flags=re.DOTALL)
+    html = re.sub(r"<!-- PS_FOOTER_START -->.*?<!-- PS_FOOTER_END -->", "", html, flags=re.DOTALL)
 
     for old_text, new_text in replacements.items():
         html = html.replace(old_text, new_text)
 
     if custom_css:
         if re.search(r"</head>", html, flags=re.IGNORECASE):
-            html = re.sub(
-                r"</head>",
-                lambda _: style_block + "</head>",
-                html,
-                count=1,
-                flags=re.IGNORECASE,
-            )
+            html = re.sub(r"</head>", lambda _: style_block + "</head>", html, count=1, flags=re.IGNORECASE)
         else:
             html = style_block + html
 
     if re.search(r"<body[^>]*>", html, flags=re.IGNORECASE):
-        html = re.sub(
-            r"(<body[^>]*>)",
-            lambda m: m.group(1) + brand_header,
-            html,
-            count=1,
-            flags=re.IGNORECASE,
-        )
+        html = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + brand_header, html, count=1, flags=re.IGNORECASE)
 
     if re.search(r"</body>", html, flags=re.IGNORECASE):
-        html = re.sub(
-            r"</body>",
-            lambda _: footer_and_cleanup + "\n</body>",
-            html,
-            count=1,
-            flags=re.IGNORECASE,
-        )
+        html = re.sub(r"</body>", lambda _: footer_and_cleanup + "\n</body>", html, count=1, flags=re.IGNORECASE)
     else:
-        html += footer_and_cleanup
+        html += "\n" + footer_and_cleanup
 
     html_path.write_text(html, encoding="utf-8")
-    count += 1
+    html_count += 1
 
-print(f"Pixel Store theme applied to {count} HTML files.")
+# تحديث ملفات الكاش الأوفلاين (.manifest) لإجبار متصفح الـ PS4 على تحميل التعديلات الجديدة
+stamp = f"# PixelStoreUpdate: {int(time.time())}"
+manifest_count = 0
+for m_path in Path(".").rglob("*"):
+    if not m_path.is_file() or m_path.suffix.lower() not in (".manifest", ".appcache"):
+        continue
+    if any(part.startswith(".") for part in m_path.parts):
+        continue
+    try:
+        m_text = m_path.read_text(encoding="utf-8", errors="ignore")
+        m_text = re.sub(r"\n?# PixelStoreUpdate:.*", "", m_text)
+        m_path.write_text(m_text.rstrip() + "\n" + stamp + "\n", encoding="utf-8")
+        manifest_count += 1
+    except Exception:
+        continue
+
+print(f"Updated {html_count} HTML files and {manifest_count} manifest files.")
