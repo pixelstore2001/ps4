@@ -238,70 +238,111 @@ document.getElementById("crypto").style.display = "none";
 
 <script>
 (function () {
-  // 1. شعار PIXEL STORE مدمج يعمل أوفلاين لاستبدال صورة GOLD HEN
-  var pixelLogoSvg = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="220" height="102">' +
-    '<defs>' +
-    '<linearGradient id="pg" x1="0%" y1="0%" x2="0%" y2="100%">' +
-    '<stop offset="0%" stop-color="#00f0ff"/>' +
-    '<stop offset="100%" stop-color="#7c3aed"/>' +
-    '</linearGradient>' +
-    '</defs>' +
-    '<rect x="6" y="6" width="248" height="108" fill="#13172a" stroke="#00f0ff" stroke-width="5"/>' +
-    '<rect x="13" y="13" width="234" height="94" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6,4"/>' +
-    '<text x="130" y="55" text-anchor="middle" font-family="Courier New, monospace" font-weight="900" font-size="34" fill="url(#pg)" letter-spacing="4">PIXEL</text>' +
-    '<text x="130" y="92" text-anchor="middle" font-family="Courier New, monospace" font-weight="900" font-size="34" fill="#ffffff" letter-spacing="4">STORE</text>' +
-    '</svg>'
-  );
-
-  // استبدال صورة GOLD HEN في وسط الصفحة مع الحفاظ على أي أحداث نقر مرتبطة بها
-  var imgs = document.querySelectorAll('img');
-  for (var j = 0; j < imgs.length; j++) {
-    var img = imgs[j];
-    if (img.closest && (img.closest('.ps-brand-header') || img.closest('.ps-footer'))) {
-      continue;
-    }
-    img.src = pixelLogoSvg;
-    img.alt = 'PIXEL STORE';
-    img.style.borderRadius = '0';
-  }
-
-  // 2. إخفاء أسماء المطورين والتبرعات واستبدال أي نص GOLD HEN ظاهر
-  var selectors = document.querySelectorAll('button, a, div, p, span, h1, h2, h3, h4, footer');
-  for (var i = 0; i < selectors.length; i++) {
-    var el = selectors[i];
-    if (el.closest && (el.closest('.ps-brand-header') || el.closest('.ps-footer'))) {
-      continue;
-    }
-    var txt = (el.textContent || '').trim();
-    if (!txt || txt.length > 260) {
-      continue;
-    }
-
-    // إخفاء سطر الشكر وأسماء المطورين والتبرعات
-    if (
-      txt.indexOf('Special Thanks') !== -1 ||
-      txt.indexOf('_AlAzif') !== -1 ||
-      txt.indexOf('ChendoChap') !== -1 ||
-      txt.indexOf('Kameleonre') !== -1 ||
-      txt.indexOf('SiSTR0') !== -1 ||
-      txt.indexOf('For Donations') !== -1 ||
-      txt.indexOf('Designed by:') !== -1 ||
-      txt.indexOf('@GamerHack93') !== -1 ||
-      txt.indexOf('Donate with Bitcoin') !== -1
-    ) {
-      if (el.children.length <= 10) {
-        el.style.display = 'none';
+  function isCustom(el) {
+    while (el && el.nodeType === 1) {
+      var cls = (el.className && typeof el.className === 'string') ? el.className : '';
+      if (
+        cls.indexOf('ps-brand-header') !== -1 ||
+        cls.indexOf('ps-footer') !== -1 ||
+        cls.indexOf('ps-center-logo') !== -1
+      ) {
+        return true;
       }
-      continue;
+      el = el.parentNode;
+    }
+    return false;
+  }
+
+  function createPixelLogo() {
+    var box = document.createElement('div');
+    box.className = 'ps-center-logo';
+    box.innerHTML = 'PIXEL<span>STORE</span>';
+    return box;
+  }
+
+  function applyFixes() {
+    var logoReplaced = false;
+
+    // 1. استبدال أي عنصر img أو svg أو canvas يمثل شعار GoldHEN
+    var media = document.querySelectorAll('img, svg, canvas');
+    for (var m = 0; m < media.length; m++) {
+      var item = media[m];
+      if (isCustom(item) || item.getAttribute('data-ps-hidden')) {
+        continue;
+      }
+      item.style.display = 'none';
+      item.setAttribute('data-ps-hidden', '1');
+      if (!logoReplaced && item.parentNode) {
+        var logo = createPixelLogo();
+        if (item.onclick) {
+          logo.onclick = item.onclick;
+        }
+        item.parentNode.insertBefore(logo, item);
+        logoReplaced = true;
+      }
     }
 
-    // إذا كان شعار GOLD HEN عبارة عن نص وليس صورة
-    var upper = txt.toUpperCase().replace(/\s+/g, '');
-    if (upper === 'GOLDHEN' && el.children.length <= 2) {
-      el.textContent = 'PIXEL STORE';
+    // 2. فحص العناصر التي تعرض شعار GoldHEN كخلفية CSS (background-image أو ::before/::after)
+    var allEls = document.querySelectorAll('div, a, button, span, section, center');
+    for (var k = 0; k < allEls.length; k++) {
+      var el = allEls[k];
+      if (isCustom(el) || el.getAttribute('data-ps-logo-done')) {
+        continue;
+      }
+      var cs = window.getComputedStyle ? window.getComputedStyle(el, null) : null;
+      var csBefore = window.getComputedStyle ? window.getComputedStyle(el, '::before') : null;
+      var csAfter = window.getComputedStyle ? window.getComputedStyle(el, '::after') : null;
+
+      var bg = cs ? (cs.backgroundImage || '') : '';
+      var bgB = csBefore ? (csBefore.backgroundImage || '') : '';
+      var bgA = csAfter ? (csAfter.backgroundImage || '') : '';
+
+      if (bg.indexOf('url(') !== -1 || bgB.indexOf('url(') !== -1 || bgA.indexOf('url(') !== -1) {
+        el.className = (el.className ? el.className + ' ' : '') + 'ps-replaced-logo';
+        el.style.backgroundImage = 'none';
+        el.setAttribute('data-ps-logo-done', '1');
+        if (!logoReplaced) {
+          el.innerHTML = '';
+          el.appendChild(createPixelLogo());
+          logoReplaced = true;
+        }
+      }
+    }
+
+    // 3. إخفاء أسماء المطورين والتبرعات
+    var textEls = document.querySelectorAll('button, a, div, p, span, h1, h2, h3, h4, footer');
+    for (var i = 0; i < textEls.length; i++) {
+      var tel = textEls[i];
+      if (isCustom(tel)) {
+        continue;
+      }
+      var txt = (tel.textContent || '').replace(/^\s+|\s+$/g, '');
+      if (!txt || txt.length > 260) {
+        continue;
+      }
+      if (
+        txt.indexOf('Special Thanks') !== -1 ||
+        txt.indexOf('_AlAzif') !== -1 ||
+        txt.indexOf('ChendoChap') !== -1 ||
+        txt.indexOf('Kameleonre') !== -1 ||
+        txt.indexOf('SiSTR0') !== -1 ||
+        txt.indexOf('For Donations') !== -1 ||
+        txt.indexOf('Designed by:') !== -1 ||
+        txt.indexOf('@GamerHack93') !== -1 ||
+        txt.indexOf('Donate with Bitcoin') !== -1
+      ) {
+        if (tel.children.length <= 10) {
+          tel.style.display = 'none';
+        }
+      }
     }
   }
+
+  applyFixes();
+  if (window.addEventListener) {
+    window.addEventListener('load', applyFixes, false);
+  }
+  setTimeout(applyFixes, 350);
 })();
 </script>
 
